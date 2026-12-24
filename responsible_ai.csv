@@ -1,0 +1,6 @@
+timestamp,case_id,ai_root_cause,ai_confidence,human_decision,human_correction,reviewer_notes
+2026-08-31T13:35:56,003,The DNS server is unreachable or incorrectly configured.,High,Rejected,,Human reviewer selected Rejected
+2026-08-31T13:36:32,006,The required VLAN is inactive.,High,Accepted,,Human reviewer selected Accepted
+2026-08-31T13:17:28,001,VLAN 20 is not allowed on the switch-router trunk.,High,Edited,VLAN 20 should be added to the trunk's allowed VLAN list.,Human reviewer corrected the AI diagnosis.
+2026-08-31T13:17:41,008,The two hosts are assigned to different VLANs.,High,Rejected,,Human reviewer selected Rejected
+2026-08-31T13:21:17,012,The DNS service or DNS configuration is incorrect.,High,Edited,VLAN 20 should be added to the trunk's allowed VLAN list.,Human reviewer selected Edited

@@ -1,0 +1,31 @@
+case_id,symptom,topology,show_output,expected_fault,osi_layer,concept,severity
+001,PC cannot reach the default gateway,PC -> Switch -> Router,show vlan brief: VLAN 30 is not allowed on the switch-router trunk.,VLAN 30 is not allowed on the switch-router trunk.,Layer 2,VLAN,High
+002,Client does not receive an IP address,PC -> Switch -> DHCP Server,DHCP request receives no address.,The DHCP server is not providing an IP address to the client.,Layer 7,DHCP,High
+003,Client cannot resolve hostnames,PC -> Switch -> DNS Server,DNS server is unreachable or incorrectly configured.,The DNS service or DNS configuration is incorrect.,Layer 7,DNS,High
+004,Two hosts report an IP conflict,PCs -> Switch,ARP output indicates duplicate addressing.,Duplicate IP address detected.,Layer 3,IP addressing,High
+005,Host cannot communicate outside its subnet,PC -> Switch -> Router,Host subnet mask is inconsistent with gateway network.,Incorrect subnet mask.,Layer 3,Subnetting,High
+006,PC has an IP but cannot reach gateway,PC -> Switch,Required VLAN is inactive.,The required VLAN is inactive.,Layer 2,VLAN,High
+007,Host has wrong default gateway,PC -> Switch -> Router,Host gateway is outside the local subnet.,Default gateway mismatch.,Layer 3,Default gateway,High
+008,Two hosts cannot communicate,PCs -> Switch,The two hosts are assigned to different VLANs.,The two hosts are assigned to different VLANs.,Layer 2,VLAN,High
+009,Access port shows down,PC -> Switch,Interface status is down.,Required network interface is down.,Layer 1/2,Interface state,High
+010,Router cannot reach remote network,Router -> Router,Routing table lacks the destination network.,Required route is missing or incorrect.,Layer 3,Routing,High
+011,Server is reachable by IP but blocked by policy,Client -> Firewall -> Server,ACL denies the client subnet.,The firewall policy is blocking the client subnet.,Layer 3/4,ACL,High
+012,DNS lookup fails,PC -> DNS,DNS service/configuration is incorrect.,The DNS service or DNS configuration is incorrect.,Layer 7,DNS,High
+013,Internet address is unreachable,LAN -> NAT Router -> ISP,No NAT translation is created.,NAT configuration is incorrect or incomplete.,Layer 3/4,NAT,High
+014,Trunk does not carry required VLAN,Switch -> Switch,Required VLAN is missing from trunk allowed list.,The required VLAN is not allowed on the trunk.,Layer 2,VLAN,High
+015,Switch interface has excessive errors,PC -> Switch,Interface reports physical errors.,Physical interface or cable connection is unstable.,Layer 1,Physical connectivity,Medium
+016,Wireless client cannot join network,Laptop -> AP,Client cannot associate with SSID.,Wireless configuration or association is incorrect.,Layer 2,Wireless,Medium
+017,DHCP relay does not forward requests,Client VLAN -> Router -> DHCP Server,Relay configuration is missing.,DHCP relay configuration is incorrect.,Layer 3,DHCP,High
+018,Inter-VLAN traffic fails,VLANs -> Router,Required route/subinterface is absent.,Inter-VLAN routing is missing or incorrect.,Layer 3,Routing,High
+019,Web server works locally but not remotely,LAN -> Router -> Server,Remote network has no route to server.,Required route is missing or incorrect.,Layer 3,Routing,High
+020,Client can ping gateway but not server,Client -> Router -> Server,ACL blocks server traffic.,An access-control policy is blocking the traffic.,Layer 3/4,ACL,High
+021,Host cannot communicate after IP change,PC -> Switch,New mask does not match subnet design.,Incorrect subnet mask.,Layer 3,Subnetting,High
+022,Two devices intermittently lose connectivity,PC -> Switch,Interface/cable link is unstable.,Physical interface or cable connection is unstable.,Layer 1,Physical connectivity,Medium
+023,NAT users cannot access outside network,LAN -> NAT Router -> ISP,Inside/outside NAT roles are incorrect.,NAT configuration is incorrect or incomplete.,Layer 3/4,NAT,High
+024,Guest network can access internal server,Guest Wi-Fi -> Server,Guest isolation policy is missing.,Guest isolation failure; inspect VLAN mapping and ACL rules.,Layer 3/4,Wireless/ACL,High
+025,Router interface is administratively down,Router -> Switch,Interface status is administratively down.,Required network interface is down.,Layer 1/2,Interface state,High
+026,Host resolves wrong service address,PC -> DNS,DNS record/configuration is incorrect.,The DNS service or DNS configuration is incorrect.,Layer 7,DNS,High
+027,VLAN exists but access port is in wrong VLAN,PC -> Switch,Access-port VLAN assignment is incorrect.,The access port is assigned to the wrong VLAN.,Layer 2,VLAN,High
+028,Client subnet cannot reach protected server,Client -> Firewall -> Server,Firewall policy denies the client subnet.,The firewall policy is blocking the client subnet.,Layer 3/4,ACL,High
+029,Remote network is unreachable after router change,Router -> Router,Required static/dynamic route is absent.,Required route is missing or incorrect.,Layer 3,Routing,High
+030,Link flaps between switch and endpoint,PC -> Switch,Interface/cable connection is unstable.,Unstable physical interface or cable connection.,Layer 1,Physical connectivity,Medium
